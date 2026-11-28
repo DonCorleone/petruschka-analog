@@ -39,7 +39,7 @@ import { BackToTopComponent } from '../shared/components';
     </div>
 
     <div id="about">
-      @defer (on idle) {
+      @defer (on viewport) {
         <app-about-section />
       } @placeholder {
         <div style="min-height:400px"></div>
@@ -47,7 +47,7 @@ import { BackToTopComponent } from '../shared/components';
     </div>
 
     <div id="schueleraufführungen">
-      @defer (on idle) {
+      @defer (on viewport) {
         <app-education-section />
       } @placeholder {
         <div style="min-height:300px"></div>
@@ -55,31 +55,32 @@ import { BackToTopComponent } from '../shared/components';
     </div>
 
     <div id="merch">
-      @defer (on idle) {
+      @defer (on viewport) {
         <app-merch-section />
       } @placeholder {
         <div style="min-height:300px"></div>
       }
     </div>
 
-    <div id="history">
-      @defer (on idle) {
-        <app-history-section />
-      } @placeholder {
-        <div style="min-height:400px"></div>
-      }
-    </div>
-
     <div id="music">
-      @defer (on idle) {
+      @defer (on viewport) {
         <app-music-section />
       } @placeholder {
         <div style="min-height:300px"></div>
       }
     </div>
+    
+    <div id="history">
+      @defer (on viewport) {
+        <app-history-section />
+      } @placeholder {
+        <div style="min-height:40000px"></div>
+      }
+    </div>
+
 
     <div id="contact">
-      @defer (on idle) {
+      @defer (on viewport) {
         <app-contact-section />
       } @placeholder {
         <div style="min-height:200px"></div>

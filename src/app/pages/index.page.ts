@@ -39,39 +39,39 @@ import { BackToTopComponent } from '../shared/components';
     </div>
 
     <div id="about">
-      @defer (on viewport) {
+      @defer {
         <app-about-section />
       } @placeholder {
-        <div style="min-height:400px"></div>
+        <div style="min-height:4000px"></div>
       }
     </div>
 
     <div id="schueleraufführungen">
-      @defer (on viewport) {
+      @defer {
         <app-education-section />
       } @placeholder {
-        <div style="min-height:300px"></div>
+        <div style="min-height:3000px"></div>
       }
     </div>
 
     <div id="merch">
-      @defer (on viewport) {
+      @defer {
         <app-merch-section />
       } @placeholder {
-        <div style="min-height:300px"></div>
+        <div style="min-height:3000px"></div>
       }
     </div>
 
     <div id="music">
-      @defer (on viewport) {
+      @defer {
         <app-music-section />
       } @placeholder {
-        <div style="min-height:300px"></div>
+        <div style="min-height:3000px"></div>
       }
     </div>
     
     <div id="history">
-      @defer (on viewport) {
+      @defer {
         <app-history-section />
       } @placeholder {
         <div style="min-height:40000px"></div>
@@ -80,7 +80,7 @@ import { BackToTopComponent } from '../shared/components';
 
 
     <div id="contact">
-      @defer (on viewport) {
+      @defer {
         <app-contact-section />
       } @placeholder {
         <div style="min-height:200px"></div>

@@ -148,9 +148,9 @@
 }
 
 .updates-block .btn-cta {
-  position: static;
+  position: relative;
   margin-left: 190px;
-  margin-top: 15px;
+  margin-top: -63px;
 }
 
 .updates-block .carousel-content .desc a {
@@ -287,7 +287,7 @@
   }
 
   .updates-block .btn-cta {
-    position: static;
+   position: static;
     margin-top: 0;
     flex-shrink: 0;
     margin-left: unset;
@@ -326,9 +326,9 @@
   }
 
   .updates-block .btn-cta {
-    position: static;
+    position: relative;
     margin-left: 190px;
-    margin-top: 15px;
+    margin-top: -65px;
     width: auto;
     align-self: flex-start;
   }
@@ -350,9 +350,9 @@
   }
 
   .updates-block .btn-cta {
-    position: static;
+    position: relative;
     margin-left: 190px;
-    margin-top: 15px;
+    margin-top: -65px;
     width: auto;
     align-self: flex-start;
   }

@@ -10,7 +10,7 @@
     @for (event of pastEvents(); track event.id; let i = $index) {
       <div class="history-item item-animate py-3 border-bottom border-light-subtle" appAnimateOnScroll [animationDelay]="i * 100">
         <div class="event-image">
-          <img [src]="event.image" [alt]="event.title" class="img-fluid" loading="lazy">
+          <img [src]="event.image" [alt]="event.title" height="300" width="240" class="img-fluid" loading="lazy">
         </div>
         <div class="event-info">
           <h4 class="event-title">{{event.title}}</h4>

@@ -1,19 +1,19 @@
 <div class="contact-section section section-dark text-center">
   <div class="container">
     <h2 class="section-title" appAnimateOnScroll>Über uns</h2>
-    
+
     <!-- Memorial Component -->
     <app-memorial-section class="mb-5"></app-memorial-section>
-    
+
     <!-- Theater Info Component -->
     <app-theater-info-section class="mb-5 mt-3"></app-theater-info-section>
-    
+
     <!-- Press Component -->
     <app-press-section></app-press-section>
-    
+
     <!-- Sponsors Component -->
     <app-sponsors-section></app-sponsors-section>
-    
+
     <!-- Core Contact Information -->
     <!--div class="mx-auto mb-5" style="max-width: 800px;">
       Haben Sie Fragen oder möchten Sie eine Aufführung buchen? Wir freuen uns auf Ihre Nachricht! 
@@ -22,33 +22,64 @@
     </div-->
 
     <!-- Contact Details and Newsletter -->
-    <div class="mx-auto mb-5 section" style="max-width: 800px;">
+    <div class="mx-auto mb-5 section" style="max-width: 800px">
       <div class="content-grid-wide gap-4 mb-5">
         @for (contact of contactInfo; track contact.type) {
-          <div class="contact-item text-center">
-            <div class="mb-3">
-              <i [class]="contact.icon" class="text-primary" style="font-size: 1.5rem;"></i>
-            </div>
-            <h4 class="contact-title text-white mb-2">{{ contact.title }}</h4>
-            <div>
-              <a [href]="'mailto:' + contact.email" class="text-light">{{ contact.email }}</a>
-            </div>
-          </div>
-        }
-        
         <div class="contact-item text-center">
           <div class="mb-3">
-            <i class="fas fa-newsletter text-primary" style="font-size: 1.5rem;"></i>
+            <i
+              [class]="contact.icon"
+              class="text-primary"
+              style="font-size: 1.5rem"
+            ></i>
+          </div>
+          <h4 class="contact-title text-white mb-2">{{ contact.title }}</h4>
+          <div>
+            <a [href]="'mailto:' + contact.email" class="text-light"
+              >{{ contact.email }}</a
+            >
+          </div>
+        </div>
+        }
+        <div class="contact-item text-center">
+          <div class="mb-3">
+            <i
+              class="fas fa-newsletter text-primary"
+              style="font-size: 1.5rem"
+            ></i>
           </div>
           <h4 class="contact-title text-white mb-3">Newsletter</h4>
-          <button type="button" class="btn btn-primary btn-cta btn-sm" 
-                  (click)="openNewsletterSignup()">
-            Zum Newsletter anmelden
+          <button
+            type="button"
+            class="btn btn-primary btn-cta btn-sm"
+            (click)="openNewsletterSignup()"
+          >
+            Newsletter abonnieren
           </button>
+        </div>
+        <div class="contact-item text-center">
+          <div class="mb-3">
+            <i
+              class="fas fa-newsletter text-primary"
+              style="font-size: 1.5rem"
+            ></i>
+          </div>
+          <a
+            href="https://www.instagram.com/figurentheaterpetruschka"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <h4 class="contact-title text-white mb-3">Instagram</h4>
+            <img
+              src="/images/Instagram_Glyph_White.png"
+              alt="Instagram Logo"
+              style="max-height: 32px"
+            />
+          </a>
         </div>
       </div>
     </div>
-    
+
     <!-- Music Channels -->
     <!--div class="mb-4">
       <ul class="list-inline mb-0">
@@ -61,7 +92,7 @@
         }
       </ul>
     </div-->
-    
+
     <!-- Social Media -->
     <!--div>
       <ul class="list-inline mb-0">
@@ -74,6 +105,5 @@
         }
       </ul>
     </div-->
-
   </div>
 </div>

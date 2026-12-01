@@ -2,7 +2,7 @@ import { defineEventHandler } from 'h3';
 import { ContactInfo, SocialLink, ApiResponse } from '../../../../shared/types';
 
 const MOCK_CONTACT_INFO: ContactInfo[] = [
-  {
+  /*{
     type: 'general',
     title: 'General',
     email: 'info@website.com',
@@ -19,7 +19,7 @@ const MOCK_CONTACT_INFO: ContactInfo[] = [
     title: 'Press',
     email: 'press@website.com',
     icon: 'fas fa-newspaper'
-  }
+  }*/
 ];
 
 const MOCK_MUSIC_CHANNELS: SocialLink[] = [

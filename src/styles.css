@@ -234,8 +234,8 @@ label {
 
 /* Sections */
 .section {
-  padding-top: 90px;
-  padding-bottom: 90px;
+  padding-top: 3rem;
+  padding-bottom: rem;
 }
 
 .section-title {
@@ -740,7 +740,7 @@ label {
   }
 }
 
-/* Scroll-triggered animation classes */
+/* 
 .animate-on-scroll {
   opacity: 0;
   transform: translateY(30px);
@@ -753,17 +753,16 @@ label {
   transform: translateY(0);
 }
 
-/* Staggered animation delays for list items */
 .animate-stagger > *:nth-child(1) { transition-delay: 0ms; }
-.animate-stagger > *:nth-child(2) { transition-delay: 75ms; }
-.animate-stagger > *:nth-child(3) { transition-delay: 150ms; }
-.animate-stagger > *:nth-child(4) { transition-delay: 225ms; }
-.animate-stagger > *:nth-child(5) { transition-delay: 300ms; }
-.animate-stagger > *:nth-child(6) { transition-delay: 375ms; }
-.animate-stagger > *:nth-child(7) { transition-delay: 450ms; }
-.animate-stagger > *:nth-child(8) { transition-delay: 525ms; }
+.animate-stagger > *:nth-child(2) { transition-delay: 20ms; }
+.animate-stagger > *:nth-child(3) { transition-delay: 40ms; }
+.animate-stagger > *:nth-child(4) { transition-delay: 60ms; }
+.animate-stagger > *:nth-child(5) { transition-delay: 80ms; }
+.animate-stagger > *:nth-child(6) { transition-delay: 100ms; }
+.animate-stagger > *:nth-child(7) { transition-delay: 120ms; }
+.animate-stagger > *:nth-child(8) { transition-delay: 140ms; }
 
-/* Enhanced Button Animations */
+*/
 .btn,
 a.btn {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);

@@ -1,8 +1,8 @@
-import { Component, signal, inject, OnInit, AfterViewInit, ChangeDetectionStrategy, PLATFORM_ID } from '@angular/core';
+import { Component, signal, inject, OnInit, AfterViewInit, ChangeDetectionStrategy, PLATFORM_ID, afterNextRender } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { isPlatformBrowser } from '@angular/common';
-import { BandDataService, BootstrapService } from '../../core/services';
+import { BandDataService, BootstrapService, DialogService } from '../../core/services';
 import { CountdownComponent } from '../../shared/components';
 import { Update } from '../../../shared/types';
 
@@ -23,10 +23,23 @@ interface CarouselSlide {
 export class PromoSectionComponent implements OnInit, AfterViewInit {
   
   private bandDataService = inject(BandDataService);
+  private dialogService = inject(DialogService);
   private sanitizer = inject(DomSanitizer);
   private bootstrapService = inject(BootstrapService);
   private platformId = inject(PLATFORM_ID);
   private isBrowser = isPlatformBrowser(this.platformId);
+
+  // Gigs (with fresh client-side data + MULU seats) used to open the gig detail dialog
+  gigs = this.bandDataService.gigsWithSeats;
+
+  constructor() {
+    // Load fresh gigs ONLY in the browser (not during SSR), same pattern as gigs-section,
+    // so the promo CTA can match an update to its gig even with old SSG builds
+    afterNextRender(() => {
+      this.bandDataService.clientGigsResource.value();
+      this.bandDataService.muluSeatsResource.value();
+    });
+  }
   
   headline = 'Petruschka';
   tagline = 'Das Figurentheater in Luzern';
@@ -63,6 +76,9 @@ export class PromoSectionComponent implements OnInit, AfterViewInit {
   slides: CarouselSlide[] = [];
   
   ngOnInit(): void {
+    // Ensure gig templates are loaded for client-side detail extraction in the dialog
+    this.bandDataService.gigTemplatesResource.value();
+
     // Initialize slides with randomized background images
     this.initRandomizedSlides();
     
@@ -187,7 +203,37 @@ export class PromoSectionComponent implements OnInit, AfterViewInit {
     }
   }
 
-  scrollToGigs(event: Event) {
+  /**
+   * Open the gig detail dialog for the gig this promo update belongs to.
+   * Falls back to scrolling to the gigs list if no matching gig is found.
+   */
+  async openUpdateDetail(update: Update, event: Event): Promise<void> {
+    event.preventDefault();
+
+    // Find the gig this update refers to - first by the matching gig event id,
+    // then by title (strip the 'Premiere: "..."' wrapper from the update title)
+    const gigs = this.gigs() || [];
+    let gig = update.gigId !== undefined
+      ? gigs.find(g => g.id === update.gigId)
+      : undefined;
+
+    if (!gig) {
+      const name = update.title
+        .replace(/^Premiere:\s*/i, '')
+        .replace(/^"|"$/g, '')
+        .trim();
+      gig = gigs.find(g => g.title === name);
+    }
+
+    if (gig) {
+      await this.dialogService.openGigDetail(gig);
+    } else {
+      // Fallback: no matching gig found (e.g. data not loaded yet) - scroll to gigs list
+      this.scrollToGigs(event);
+    }
+  }
+
+  private scrollToGigs(event: Event) {
     event.preventDefault();
 
     // Only scroll in browser environment

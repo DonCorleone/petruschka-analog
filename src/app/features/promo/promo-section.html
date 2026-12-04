@@ -59,7 +59,13 @@
           @for (update of updates(); track update.id; let i = $index) {
             <div class="carousel-item" [class.active]="i === 0">
               <div class="carousel-item-wrapper d-flex flex-column">
-                <div class="carousel-item-content d-flex flex-row align-items-start flex-fill">
+                <div 
+                  class="carousel-item-content d-flex flex-row align-items-start flex-fill update-link"
+                  role="button"
+                  tabindex="0"
+                  (click)="openUpdateDetail(update, $event)"
+                  (keydown.enter)="openUpdateDetail(update, $event)"
+                  (keydown.space)="openUpdateDetail(update, $event)">
                   @if (update.mediaType && update.mediaThumb) {
                     <div class="media-holder position-static position-md-absolute">
                       <div class="media-thumb position-relative">
@@ -67,7 +73,7 @@
                         @if (update.mediaType === 'video') {
                           <a 
                             class="video-play-trigger position-absolute text-center text-white rounded-circle" 
-                            (click)="openVideoModal(update.mediaUrl!)"
+                            (click)="openVideoModal(update.mediaUrl!); $event.stopPropagation()"
                             role="button"
                             tabindex="0">
                             <i class="fas fa-play"></i>
@@ -99,7 +105,7 @@
                 <a
                   class="btn btn-primary btn-cta"
                   [href]="update.ctaUrl"
-                  (click)="scrollToGigs($event)">
+                  (click)="openUpdateDetail(update, $event)">
                   {{ update.ctaText }}
                 </a>
               </div>

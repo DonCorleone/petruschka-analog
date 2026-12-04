@@ -92,6 +92,7 @@ export interface Update {
   description: string;
   ctaText: string;
   ctaUrl: string;
+  gigId?: number; // Matching gig event id from /api/v1/gigs (for opening the gig detail dialog)
   mediaType?: 'video' | 'image';
   mediaUrl?: string;
   mediaThumb?: string;

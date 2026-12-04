@@ -92,6 +92,10 @@
   background: rgba(236, 58, 129, 0.6);
 }
 
+.updates-block .carousel-item-content.update-link {
+  cursor: pointer;
+}
+
 .updates-block .video-play-trigger i {
   color: #fff;
   margin-top: 11px;

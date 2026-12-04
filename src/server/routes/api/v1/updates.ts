@@ -147,8 +147,22 @@ function extractUpdatesFromView(gigsViewData: any[]): Update[] {
       .filter((d: Date | null) => d && d > now)
       .sort((a: Date, b: Date) => a.getTime() - b.getTime())[0] ?? premiereDate;
 
+    // Compute the gig event id exactly like /api/v1/gigs does, so the client can
+    // match this update to the corresponding gig for the detail dialog
+    let gigId: number | undefined;
+    if (typeof doc._id === 'number') {
+      gigId = doc._id;
+    } else if (typeof doc._id === 'string') {
+      const gigHash = doc._id.split('').reduce((hash: number, char: string) => {
+        return char.charCodeAt(0) + (hash << 6) + (hash << 16) - hash;
+      }, 0);
+      const timeComponent = Math.floor(nextUpcoming.getTime() / 1000) % 10000;
+      gigId = Math.abs(gigHash) % 100000 + timeComponent;
+    }
+
     updatesWithDates.push({
       id: numericId,
+      gigId: gigId,
       title: title,
       description: description,
       ctaText: ctaText,

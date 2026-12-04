@@ -31,9 +31,7 @@
       }
 
       @if (data.gig.shortDescription) {
-        <app-dialog-info-section title="Kurzbeschreibung">
-          <p class="lead">{{ data.gig.shortDescription }}</p>
-        </app-dialog-info-section>
+          <p class="">{{ data.gig.shortDescription }}</p>
       }
       
       @if (data.gig.longDescription) {
@@ -63,15 +61,7 @@
         </app-dialog-info-section>
       }
       
-      @if (data.gig.ticketUrl && data.gig.ticketUrl !== '#' && !data.isHistoryEvent) {
-        <app-dialog-info-section title="">
-          <a [href]="data.gig.ticketUrl" 
-             target="_blank" 
-             class="btn btn-primary btn-lg">
-            <i class="fa-solid fa-ticket"></i> Tickets kaufen
-          </a>
-        </app-dialog-info-section>
-      }
+
     </div>
 
     <!-- Image Column -->
@@ -86,6 +76,15 @@
         <img [src]="data.gig.bannerImagePath" 
              [alt]="data.gig.title + ' Banner'"
              class="img-fluid">
+      }
+            @if (data.gig.ticketUrl && data.gig.ticketUrl !== '#' && !data.isHistoryEvent) {
+        <app-dialog-info-section title="">
+          <a [href]="data.gig.ticketUrl" 
+             target="_blank" 
+             class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-ticket"></i> Tickets kaufen
+          </a>
+        </app-dialog-info-section>
       }
     </div>
   </app-dialog-two-column>

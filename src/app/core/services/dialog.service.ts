@@ -1,15 +1,18 @@
 import { Injectable } from '@angular/core';
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
-import { HttpClient } from '@angular/common/http';
-import { firstValueFrom } from 'rxjs';
 import { GigDataService } from './gig-data.service';
+import { findGigInSnapshot, findLocationInSnapshot, mongoSnapshot } from './mongo-snapshot';
+
+function findGigInSnapshotByTitle(title: string): Gig | undefined {
+  return mongoSnapshot.gigs.find(g => g.title === title);
+}
 import { GigDetailDialogComponent, GigDetailData } from '../../features/gigs/gig-detail-dialog';
 import { MemberBioDialogComponent, MemberBioData } from '../../features/about/member-bio-dialog';
 import { LocationDialogComponent, LocationDialogData } from '../../features/location/location-dialog';
 import { AlbumDetailDialogComponent, AlbumDetailData } from '../../features/music/album-detail-dialog';
 import { MerchDetailDialogComponent, MerchDetailData } from '../../features/merch/merch-detail-dialog';
 import { NewsletterDialogComponent, NewsletterDialogData } from '../../features/newsletter/newsletter-dialog';
-import { Gig, PastEvent, BandMember, Location, Album, MerchItem, ApiResponse } from '../../../shared/types';
+import { Gig, PastEvent, BandMember, Location, Album, MerchItem } from '../../../shared/types';
 
 @Injectable({
   providedIn: 'root'
@@ -20,7 +23,6 @@ export class DialogService {
 
   constructor(
     private dialog: Dialog,
-    private http: HttpClient,
     private gigDataService: GigDataService
   ) {}
 
@@ -104,23 +106,15 @@ export class DialogService {
           // Silent catch - continue with fallback
         }
         
-        // If still no detailed data, fallback to API
+        // If still no detailed data, fallback to the build-time snapshot
         if (!gigData.longDescription) {
-          try {
-            const response = await firstValueFrom(
-              this.http.get<ApiResponse<Gig>>(`/api/v1/gig/${gig.id}`)
-            );
-            
-            if (response.success && response.data) {
-              gigData = {
-                ...response.data,
-                ticketUrl: gig.ticketUrl // Always use the event-specific ticket URL
-              };
-            } else {
-              throw new Error('Failed to load gig details from API');
-            }
-          } catch (apiError) {
-            // Silent catch - continue with basic gig data
+          const snapshotGig = findGigInSnapshot(gig.id) ||
+            (gig.title ? findGigInSnapshotByTitle(gig.title) : undefined);
+          if (snapshotGig) {
+            gigData = {
+              ...snapshotGig,
+              ticketUrl: gig.ticketUrl // Always use the event-specific ticket URL
+            };
           }
         }
       }
@@ -291,18 +285,16 @@ export class DialogService {
         this.currentDialogRef.close();
       }
       
-      // Fetch location data from API
-      const response = await firstValueFrom(
-        this.http.get<ApiResponse<Location>>(`/api/v1/location/${encodeURIComponent(locationName)}`)
-      );
-      
-      if (!response.success || !response.data) {
-        throw new Error('Failed to load location details');
+      // Look up location in the build-time snapshot (no runtime API on GitHub Pages)
+      const location = findLocationInSnapshot(locationName);
+
+      if (!location) {
+        throw new Error(`Location '${locationName}' not found`);
       }
-      
+
       // Open location dialog
       this.currentDialogRef = this.dialog.open<boolean>(LocationDialogComponent, {
-        data: { location: response.data } as LocationDialogData,
+        data: { location } as LocationDialogData,
         panelClass: 'custom-dialog-panel',
         backdropClass: 'custom-dialog-backdrop',
         hasBackdrop: true,

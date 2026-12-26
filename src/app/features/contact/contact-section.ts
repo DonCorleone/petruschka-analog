@@ -1,7 +1,10 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BandDataService, DialogService } from '../../core/services';
-import { type ContactInfo, type SocialLink } from '../../../shared/types';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { injectContent } from '@analogjs/content';
+import { DialogService } from '../../core/services';
+import { type ContactInfo } from '../../../shared/types';
+import { type UeberUnsAttributes } from '../../../shared/types/cms';
 import { MemorialSectionComponent } from '../memorial/memorial-section';
 import { TheaterInfoSectionComponent } from '../theater-info/theater-info-section';
 import { PressSectionComponent } from '../press/press-section';
@@ -23,22 +26,24 @@ import { AnimateOnScrollDirective } from '../../shared/directives';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ContactSectionComponent {
-  private bandDataService = inject(BandDataService);
   private dialogService = inject(DialogService);
 
-  contactData = this.bandDataService.contactResource.value;
-  
-  get contactInfo(): ContactInfo[] {
-    return this.contactData()?.contactInfo || [];
-  }
-  
-  get musicChannels(): SocialLink[] {
-    return this.contactData()?.musicChannels || [];
-  }
-  
-  get socialMedia(): SocialLink[] {
-    return this.contactData()?.socialMedia || [];
-  }
+  // Contact data + Instagram come from Sveltia CMS (src/content/pages/ueber-uns.md)
+  private page = toSignal(
+    injectContent<UeberUnsAttributes>({ customFilename: 'pages/ueber-uns.md' }),
+    { initialValue: null }
+  );
+
+  contactInfo = computed<ContactInfo[]>(() =>
+    (this.page()?.attributes.contactItems ?? []).map(c => ({
+      type: '',
+      title: c.title,
+      email: c.email,
+      icon: c.icon
+    }))
+  );
+
+  instagramUrl = computed(() => this.page()?.attributes.instagramUrl || '#');
 
   openNewsletterSignup() {
     this.dialogService.openNewsletterDialog();

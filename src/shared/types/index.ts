@@ -92,7 +92,7 @@ export interface Update {
   description: string;
   ctaText: string;
   ctaUrl: string;
-  gigId?: number; // Matching gig event id from /api/v1/gigs (for opening the gig detail dialog)
+  gigId?: number; // Matching gig event id from the MongoDB snapshot (for opening the gig detail dialog)
   mediaType?: 'video' | 'image';
   mediaUrl?: string;
   mediaThumb?: string;
@@ -141,11 +141,11 @@ export interface Sponsor {
   name: string;
   url: string;
   image: string;
-  events: Array<{
+  events?: Array<{
     event: string;
     share: number;
   }>;
-  totalShare: number;
+  totalShare?: number;
   sizeClass: string;
 }
 

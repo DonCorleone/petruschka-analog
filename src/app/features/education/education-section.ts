@@ -15,7 +15,7 @@ export class EducationSectionComponent {
 
   // Text/image/contact come from Sveltia CMS (src/content/pages/schuelerauffuehrungen.md)
   private page = toSignal(
-    injectContent<SchuelerauffuehrungenAttributes>({ customFilename: 'pages/schuelerauffuehrungen.md' }),
+    injectContent<SchuelerauffuehrungenAttributes>({ customFilename: 'pages/schuelerauffuehrungen' }),
     { initialValue: null }
   );
 

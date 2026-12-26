@@ -17,7 +17,7 @@ export class SponsorsSectionComponent {
 
   // Sponsors come from Sveltia CMS (src/content/pages/sponsoren.md)
   private page = toSignal(
-    injectContent<SponsorenAttributes>({ customFilename: 'pages/sponsoren.md' }),
+    injectContent<SponsorenAttributes>({ customFilename: 'pages/sponsoren' }),
     { initialValue: null }
   );
 

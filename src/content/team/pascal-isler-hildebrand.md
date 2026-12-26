@@ -2,7 +2,7 @@
 slug: pascal-isler-hildebrand
 name: Pascal Isler-Hildebrand
 role: Mediensupport
-image: ""
+image: /images/team/pascal-isler-hildebrand.jpg
 sortOrder: 430
 active: true
 ---

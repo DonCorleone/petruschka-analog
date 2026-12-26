@@ -2,7 +2,7 @@
 slug: linus-wieland
 name: Linus Wieland
 role: Webentwicklung
-image: ""
+image: /images/team/linus-wieland.jpg
 sortOrder: 420
 active: true
 ---

@@ -2,7 +2,7 @@
 slug: benjamin-isler
 name: Benjamin Isler
 role: Figurenspiel
-image: ""
+image: /images/team/benjamin-isler.jpg
 sortOrder: 3
 active: true
 ---

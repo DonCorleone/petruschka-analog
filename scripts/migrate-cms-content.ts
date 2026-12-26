@@ -53,7 +53,7 @@ async function migrateTeam(): Promise<number> {
       ? doc.image
       : doc.image
         ? `/images/cms/${slugify(doc.image)}`
-        : '';
+        : `/images/team/${slug}.jpg`; // download from render once, then self-hosted
     const md = frontmatter([
       ['slug', yamlString(slug)],
       ['name', yamlString(doc.name)],
@@ -104,7 +104,7 @@ async function migrateSponsors(): Promise<void> {
       const totalShare = doc.events?.reduce((s: number, e: any) => s + (e.share || 0), 0) || 0;
       const avg = totalShare / (doc.events?.length || 1);
       const sizeClass = avg >= 0.3 ? 'sponsor-xl' : avg >= 0.2 ? 'sponsor-lg' : avg >= 0.15 ? 'sponsor-md' : avg >= 0.1 ? 'sponsor-sm' : 'sponsor-xs';
-      return { name: doc.name, url: doc.url || '#', image: doc.image ? `/images/cms/sponsoren/${slugify(doc.image)}` : '', sizeClass, sortOrder: Math.round((1 - avg) * 100) };
+      return { name: doc.name, url: doc.url || '#', image: doc.image ? `/images/sponsoren/${String(doc.image).trim().toLowerCase()}` : '', sizeClass, sortOrder: Math.round((1 - avg) * 100) };
     })
     .sort((a, b) => a.sortOrder - b.sortOrder);
 

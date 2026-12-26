@@ -23,7 +23,7 @@ export class MerchSectionComponent {
 
   // Wandertheater intro text/image/contact come from Sveltia CMS
   private page = toSignal(
-    injectContent<WandertheaterAttributes>({ customFilename: 'pages/wandertheater.md' }),
+    injectContent<WandertheaterAttributes>({ customFilename: 'pages/wandertheater' }),
     { initialValue: null }
   );
 

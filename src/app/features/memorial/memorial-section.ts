@@ -13,7 +13,7 @@ export class MemorialSectionComponent {
 
   // Memorial text comes from Sveltia CMS (src/content/pages/ueber-uns.md)
   private page = toSignal(
-    injectContent<UeberUnsAttributes>({ customFilename: 'pages/ueber-uns.md' }),
+    injectContent<UeberUnsAttributes>({ customFilename: 'pages/ueber-uns' }),
     { initialValue: null }
   );
 

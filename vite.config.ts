@@ -6,6 +6,9 @@ import mongoSnapshot from './src/generated/mongo-snapshot.json';
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  // GitHub Pages project-site is served under /<repo-name>/; custom domain serves at root.
+  // Set BASE_PATH=/petruschka-analog/ for branch previews, '/' for the petruschka.ch deployment.
+  base: process.env['BASE_PATH'] ?? '/',
   build: {
     target: ['es2020'],
     rollupOptions: {

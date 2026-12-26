@@ -37,6 +37,9 @@ jobs:
 
       - name: Build static site
         run: npm run build
+        env:
+          # branch preview is served under the project subpath, main/custom domain at root
+          BASE_PATH: ${{ github.ref == 'refs/heads/main' && '/' || '/petruschka-analog/' }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

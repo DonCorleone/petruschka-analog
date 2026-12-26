@@ -25,7 +25,7 @@ export class PressSectionComponent {
     if (!press?.nr) {
       return 'images/placeholder.svg'; // Fallback for missing press number
     }
-    return `/images/presse/${press.nr}.png?nf_resize=fit&w=550`;
+    return `images/presse/${press.nr}.png`;
   }
 
   getPressArticleUrl(press: Press): string {

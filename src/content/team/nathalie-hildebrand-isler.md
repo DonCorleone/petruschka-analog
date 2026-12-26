@@ -2,7 +2,7 @@
 slug: nathalie-hildebrand-isler
 name: Nathalie Hildebrand Isler
 role: Co-Leitung & Figurenspiel
-image: /images/team/nathalie-hildebrand-isler.jpg
+image: images/team/nathalie-hildebrand-isler.jpg
 sortOrder: 2
 active: true
 ---

@@ -1,6 +1,6 @@
 ---
 title: Schüleraufführungen
-image: /images/cms/schuelerauffuehrung.jpg
+image: images/cms/schuelerauffuehrung.jpg
 contactTitle: Interesse geweckt?
 contactPerson: Regula Auf der Maur
 contactEmail: regulaaufdermaur@kinderkultur.ch

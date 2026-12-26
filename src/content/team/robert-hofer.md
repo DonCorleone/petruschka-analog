@@ -2,7 +2,7 @@
 slug: robert-hofer
 name: Robert Hofer
 role: Technik, Schauspiel
-image: /images/team/robert-hofer.jpg
+image: images/team/robert-hofer.jpg
 sortOrder: 400
 active: true
 ---

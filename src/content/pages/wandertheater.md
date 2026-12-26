@@ -1,6 +1,6 @@
 ---
 title: Wandertheater
-image: /images/cms/wandertheater.jpg
+image: images/cms/wandertheater.jpg
 contactTitle: Hast du Interesse, das Wandertheater Petruschka einzuladen?
 contactPerson: Regula Auf der Maur
 contactEmail: regulaaufdermaur@kinderkultur.ch

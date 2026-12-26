@@ -2,7 +2,7 @@
 slug: regula-auf-der-maur
 name: Regula Auf der Maur
 role: Co-Leitung & Figurenspiel
-image: /images/team/regula-auf-der-maur.jpg
+image: images/team/regula-auf-der-maur.jpg
 sortOrder: 1
 active: true
 ---

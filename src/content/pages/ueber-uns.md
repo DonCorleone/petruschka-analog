@@ -1,7 +1,7 @@
 ---
 videoId: QlFGxtoQOXM
 historyTitle: Geschichte
-memorialImage: /images/memorial/marianne-with-bird.jpg
+memorialImage: images/memorial/marianne-with-bird.jpg
 memorialOpening: >-
   Mit grosser Trauer nehmen wir Abschied von unserer lieben
   Theaterdirektorin, Gründerin und Seele des Figurentheaters Petruschka. Nach

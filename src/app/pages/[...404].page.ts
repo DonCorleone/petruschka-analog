@@ -45,7 +45,7 @@ export default class NotFoundPage implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       // If this is a request for a static asset, don't show 404 page
       const currentPath = this.location.path();
-      if (currentPath.includes('/images/') || 
+      if (currentPath.includes('images/') || 
           currentPath.includes('/assets/') || 
           currentPath.includes('.jpg') || 
           currentPath.includes('.png') || 

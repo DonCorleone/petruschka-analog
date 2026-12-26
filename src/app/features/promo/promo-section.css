@@ -122,13 +122,13 @@
 }
 
 .updates-block .carousel-control-prev-icon {
-  background: transparent url("/images/left-arrow.svg") no-repeat left top;
+  background: transparent url("images/left-arrow.svg") no-repeat left top;
   width: 23px;
   height: 40px;
 }
 
 .updates-block .carousel-control-next-icon {
-  background: transparent url("/images/right-arrow.svg") no-repeat right top;
+  background: transparent url("images/right-arrow.svg") no-repeat right top;
   width: 23px;
   height: 40px;
 }

@@ -19,10 +19,12 @@ export class GigsSectionComponent implements OnInit {
   gigs = this.bandDataService.gigsWithSeats;
 
   constructor() {
-    // Fetch live MULU seat availability ONLY in the browser (not during SSR/prerender).
-    // Gigs themselves come from the build-time snapshot; past events are filtered
-    // client-side in gigsWithSeats.
+    // Load fresh gigs and MULU seat availability ONLY in the browser (not during SSR)
+    // This ensures fresh data even if the build is old (builds once per month)
     afterNextRender(() => {
+      // Fetch fresh gigs to filter out past events
+      this.bandDataService.clientGigsResource.value();
+      // Fetch fresh MULU seat data
       this.bandDataService.muluSeatsResource.value();
     });
   }

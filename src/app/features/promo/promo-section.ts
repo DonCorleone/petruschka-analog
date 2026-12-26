@@ -33,8 +33,10 @@ export class PromoSectionComponent implements OnInit, AfterViewInit {
   gigs = this.bandDataService.gigsWithSeats;
 
   constructor() {
-    // Fetch live MULU seat availability ONLY in the browser (not during SSR/prerender)
+    // Load fresh gigs ONLY in the browser (not during SSR), same pattern as gigs-section,
+    // so the promo CTA can match an update to its gig even with old SSG builds
     afterNextRender(() => {
+      this.bandDataService.clientGigsResource.value();
       this.bandDataService.muluSeatsResource.value();
     });
   }

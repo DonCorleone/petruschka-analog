@@ -1,0 +1,33 @@
+/**
+ * Server-side environment configuration
+ * This file should only be imported in server-side code
+ * Environment variables accessed here are NEVER exposed to the browser
+ */
+
+interface ServerConfig {
+  app: {
+    nodeEnv: string;
+    isDevelopment: boolean;
+    isProduction: boolean;
+  };
+}
+
+function getServerConfig(): ServerConfig {
+  return {
+    app: {
+      nodeEnv: process.env['NODE_ENV'] || 'development',
+      isDevelopment: process.env['NODE_ENV'] !== 'production',
+      isProduction: process.env['NODE_ENV'] === 'production',
+    }
+  };
+}
+
+// Singleton pattern to avoid re-parsing env vars
+let serverConfig: ServerConfig | null = null;
+
+export function getEnv(): ServerConfig {
+  if (!serverConfig) {
+    serverConfig = getServerConfig();
+  }
+  return serverConfig;
+}

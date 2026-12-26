@@ -67,30 +67,4 @@ The build artifacts will be stored in the `dist/` directory, optimized for produ
 
 ---
 
-## 🌐 GitHub Pages Deployment (static, no Render)
-
-The site is deployed as a **fully static site** to GitHub Pages (custom domain `petruschka.ch` via `public/CNAME`).
-
-**Data flow:**
-
-- **MongoDB data** (gigs, gig templates, albums, merch/Tournee, updates, past events, locations) is exported at **build time** into `src/generated/mongo-snapshot.json` by `npm run data` (`scripts/export-mongo-data.ts`). The frontend reads this snapshot — there is no runtime API.
-- **Sveltia CMS content** (`src/content/**`) is compiled into the bundle via `@analogjs/content`: Team (`team/*.md`), Presse (`press/*.md`), and the pages Wandertheater / Schüleraufführungen / Über uns / Sponsoren (`pages/*.md`). Edit at `/admin/` on the deployed site (GitHub backend, sign in with a collaborator PAT or Sveltia Authenticator).
-- **MULU seat availability** is fetched live from the browser directly from `mulu.visitate.net` (CORS open), cached 5 min in sessionStorage.
-
-**CI** (`.github/workflows/deploy.yml`): on push to `main`, daily at 04:00 UTC, or manually. It runs `npm run data` (needs the `MONGODB_CONNECTION_STRING` repo secret), `npm run build`, and deploys `dist/analog/public` via `actions/deploy-pages`.
-
-```bash
-# local
-npm run data        # requires MONGODB_CONNECTION_STRING, writes src/generated/mongo-snapshot.json
-npm run build
-npm run preview    # serves dist/analog/public on :4173
-npm run migrate:cms  # one-off: MongoDB staff/press/sponsors -> src/content markdown
-```
-
-GitHub Pages source must be **GitHub Actions** (`build_type=workflow`). The MongoDB connection string lives only as the `MONGODB_CONNECTION_STRING` Actions secret — never in the frontend.
-
-**Known leftovers:** the newsletter dialog still posts to the old Netlify form (`petruschka.netlify.app`); `npm test` fails on a pre-existing `tsconfig.spec.json` project-files issue.
-
----
-
 *Built with ❤️ using Angular and Analog.js*

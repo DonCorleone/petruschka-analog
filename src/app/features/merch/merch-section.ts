@@ -1,9 +1,6 @@
-import { Component, inject, ChangeDetectionStrategy, computed } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { injectContent, MarkdownComponent } from '@analogjs/content';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { BandDataService, DialogService } from '../../core/services';
 import { MerchItem } from '../../../shared/types';
-import { WandertheaterAttributes } from '../../../shared/types/cms';
 import { AnimateOnScrollDirective } from '../../shared/directives';
 
 @Component({
@@ -11,24 +8,14 @@ import { AnimateOnScrollDirective } from '../../shared/directives';
   templateUrl: './merch-section.html',
   styleUrls: ['./merch-section.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AnimateOnScrollDirective, MarkdownComponent]
+  imports: [AnimateOnScrollDirective]
 })
 export class MerchSectionComponent {
-
+  
   private bandDataService = inject(BandDataService);
   private dialogService = inject(DialogService);
-
-  // Wandertheater-Stücke stay in MongoDB (build-time snapshot)
+  
   merchItems = this.bandDataService.merchResource.value;
-
-  // Wandertheater intro text/image/contact come from Sveltia CMS
-  private page = toSignal(
-    injectContent<WandertheaterAttributes>({ customFilename: 'pages/wandertheater.md' }),
-    { initialValue: null }
-  );
-
-  pageAttributes = computed(() => this.page()?.attributes ?? null);
-  pageBody = computed(() => (this.page()?.content as string) || '');
   
   openMerchDetail(merchItem: MerchItem): void {
     if (merchItem) {

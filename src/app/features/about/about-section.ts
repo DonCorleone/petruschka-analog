@@ -1,5 +1,5 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
-import { CmsContentService } from '../../core/services';
+import { BandDataService } from '../../core/services';
 import { DialogService } from '../../core/services/dialog.service';
 import { BandMember } from '../../../shared/types';
 import { TruncatePipe } from '../../shared/pipes/truncate.pipe';
@@ -14,11 +14,10 @@ import { AnimateOnScrollDirective } from '../../shared/directives';
 })
 export class AboutSectionComponent {
   
-  private cms = inject(CmsContentService);
+  private bandDataService = inject(BandDataService);
   private dialogService = inject(DialogService);
-
-  // Team members come from Sveltia CMS (src/content/team/*.md)
-  bandMembers = this.cms.teamMembers;
+  
+  bandMembers = this.bandDataService.bandMembersResource.value;
 
   openMemberBio(member: BandMember): void {
     this.dialogService.openMemberBio(member);

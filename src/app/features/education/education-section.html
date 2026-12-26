@@ -3,7 +3,7 @@
     <div class="row">
       <div class="col-12">
         <div class="section-header text-center mb-5">
-          <h2 class="section-title" appAnimateOnScroll>{{ pageAttributes()?.title || 'Schüleraufführungen' }}</h2>
+          <h2 class="section-title" appAnimateOnScroll>Schüleraufführungen</h2>
           <div class="title-underline"></div>
         </div>
       </div>
@@ -12,39 +12,49 @@
     <div class="row align-items-center">
       <div class="col-lg-6 mb-4 mb-lg-0" appAnimateOnScroll>
         <div class="education-content">
-          <analog-markdown [content]="pageBody()" />
-
-          @if (pageAttributes(); as attrs) {
-            <div class="contact-info mt-4 p-4 bg-light rounded">
-              <h5 class="mb-3">
+          <p>
+            Schon seit über 20 Jahren bieten wir nebst den öffentlichen Aufführungen im 
+            Museum Luzern jeweils während der gesamten Spielsaison auch 
+            Schülervorstellungen an.
+          </p>
+          
+          <p>
+            Mit grosser Nachfrage wird dieses Angebot von Kindergärten und Schulen aus 
+            dem ganzen Kanton Luzern sowie den angrenzenden Kantonen genutzt. Die 
+            Vorstellungen finden jeweils während den Schulzeiten morgens um 9.30 Uhr statt.
+          </p>
+          
+          <div class="contact-info mt-4 p-4 bg-light rounded">
+            <h5 class="mb-3">
+              <i class="fa-solid fa-envelope me-2"></i>
+              Interesse geweckt?
+            </h5>
+            <p class="mb-2">
+              Dann wende dich gerne an <strong>Regula Auf der Maur</strong> unter:
+            </p>
+            <p class="mb-0">
+              <a href="mailto:regulaaufdermaur@kinderkultur.ch" class="btn btn-primary small">
                 <i class="fa-solid fa-envelope me-2"></i>
-                {{ attrs.contactTitle }}
-              </h5>
-              <p class="mb-2">
-                Dann wende dich gerne an <strong>{{ attrs.contactPerson }}</strong> unter:
-              </p>
-              <p class="mb-0">
-                <a [href]="'mailto:' + attrs.contactEmail" class="btn btn-primary small">
-                  <i class="fa-solid fa-envelope me-2"></i>
-                  {{ attrs.contactEmail }}
-                </a>
-              </p>
-            </div>
-          }
+                regulaaufdermaur<wbr>&#64;<wbr>kinderkultur.ch
+              </a>
+            </p>
+          </div>
         </div>
       </div>
-
+      
       <div class="col-lg-6" appAnimateOnScroll [animationDelay]="150">
         <div class="education-image text-center">
-          @if (pageAttributes()?.image) {
-            <img [src]="pageAttributes()!.image"
-                 [alt]="pageAttributes()?.title || 'Schüleraufführung'"
-                 class="img-fluid"
-                 width="800"
-                 height="1400"
-                 loading="lazy"
-                 (error)="onImageError($event)">
-          }
+          <!-- Platzhalter für Zwerg-Bild -->
+          <img src="https://petruschka.netlify.app/.netlify/images?url=https://petruschka-analog-mongo.onrender.com/images/education/zwerg-placeholder.jpg&nf_resize=fit&w=800" 
+               alt="Schüleraufführung Zwerg" 
+               class="img-fluid"
+               width="800"
+               height="1400"
+               loading="lazy"
+               (error)="onImageError($event)">
+          <!--p class="image-caption mt-2 text-muted">
+            <small>Zwerg aus unseren beliebten Schüleraufführungen</small>
+          </p-->
         </div>
       </div>
     </div>

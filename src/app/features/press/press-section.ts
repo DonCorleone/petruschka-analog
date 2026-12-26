@@ -1,6 +1,6 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CmsContentService } from '../../core/services';
+import { BandDataService } from '../../core/services';
 import { type Press } from '../../../shared/types';
 
 @Component({
@@ -11,11 +11,10 @@ import { type Press } from '../../../shared/types';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PressSectionComponent {
-  private cms = inject(CmsContentService);
+  private bandDataService = inject(BandDataService);
 
-  // Press articles come from Sveltia CMS (src/content/press/*.md)
-  press = this.cms.pressItems;
-
+  press = this.bandDataService.pressResource.value;
+  
   get pressReleases(): Press[] {
     return this.press() || [];
   }

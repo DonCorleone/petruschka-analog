@@ -23,7 +23,8 @@ export class EducationSectionComponent {
   pageBody = computed(() => (this.page()?.content as string) || '');
 
   onImageError(event: any): void {
-    // Fallback to placeholder image if original fails to load
+    // Fallback to placeholder image if original fails to load - guard against error loops
+    if (event.target.src.includes('placeholder')) return;
     event.target.src = 'images/placeholder.svg';
   }
 }

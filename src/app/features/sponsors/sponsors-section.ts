@@ -44,7 +44,8 @@ export class SponsorsSectionComponent {
   }
 
   onSponsorImageError(event: any): void {
-    // Fallback to sponsor placeholder SVG if image fails to load
-    event.target.src = '/sponsor-placeholder.svg';
+    // Fallback to sponsor placeholder SVG if image fails to load - guard against error loops
+    if (event.target.src.includes('placeholder')) return;
+    event.target.src = 'sponsor-placeholder.svg';
   }
 }

@@ -60,7 +60,8 @@ export class TheaterInfoSectionComponent {
   }
 
   onImageError(event: any): void {
-    // Fallback to placeholder image if original fails to load
+    // Fallback to placeholder image if original fails to load - guard against error loops
+    if (event.target.src.includes('placeholder')) return;
     event.target.src = 'images/placeholder.svg';
   }
 

@@ -59,9 +59,10 @@ async function migrateTeam(): Promise<number> {
       ['name', yamlString(doc.name)],
       ['role', yamlString(doc.topic)],
       ['image', yamlString(image)],
+      ['bio', yamlString(doc.bio)],
       ['sortOrder', String(doc.sortOrder ?? 100)],
       ['active', String(doc.active !== false)],
-    ]) + `${doc.bio || ''}\n`;
+    ]);
     await writeFile(new URL(`../src/content/team/${slug}.md`, import.meta.url), md);
     count++;
   }

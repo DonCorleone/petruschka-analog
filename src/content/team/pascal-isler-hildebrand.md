@@ -5,5 +5,5 @@ role: Mediensupport
 image: images/team/pascal-isler-hildebrand.jpg
 sortOrder: 430
 active: true
+bio: "<p>Mediasupport</p>"
 ---
-<p>Mediasupport</p>

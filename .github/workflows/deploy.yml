@@ -35,6 +35,9 @@ jobs:
         env:
           MONGODB_CONNECTION_STRING: ${{ secrets.MONGODB_CONNECTION_STRING }}
 
+      - name: Optimize images (replaces Netlify image CDN)
+        run: npm i --no-save sharp && npm run images
+
       - name: Build static site
         run: npm run build
         env:

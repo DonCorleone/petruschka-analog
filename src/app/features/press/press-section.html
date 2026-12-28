@@ -14,9 +14,10 @@
             <div class="press-item p-4 rounded-3">
               <div class="press-grid d-grid gap-4 align-items-center">
                 <div class="press-image">
-                  <img [src]="getPressImageUrl(press)" 
+                  <img [src]="getPressImageUrl(press) | thumb" 
                        [alt]="press.desc" 
                        class="img-fluid rounded-2 shadow"
+                        loading="lazy"
                        (error)="onImageError($event)">
                 </div>
                 <div class="press-content ps-0 ps-md-4 d-flex flex-column justify-content-center h-100">

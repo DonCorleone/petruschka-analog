@@ -69,7 +69,7 @@
                   @if (update.mediaType && update.mediaThumb) {
                     <div class="media-holder position-static position-md-absolute">
                       <div class="media-thumb position-relative">
-                        <img class="w-100" [src]="update.mediaThumb" [alt]="update.title">
+                        <img class="w-100" [src]="update.mediaThumb | thumb" [alt]="update.title" loading="lazy">
                         @if (update.mediaType === 'video') {
                           <a 
                             class="video-play-trigger position-absolute text-center text-white rounded-circle" 

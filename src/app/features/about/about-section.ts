@@ -3,11 +3,12 @@ import { CmsContentService } from '../../core/services';
 import { DialogService } from '../../core/services/dialog.service';
 import { BandMember } from '../../../shared/types';
 import { TruncatePipe } from '../../shared/pipes/truncate.pipe';
+import { ThumbPipe } from '../../shared/pipes/thumb.pipe';
 import { AnimateOnScrollDirective } from '../../shared/directives';
 
 @Component({
   selector: 'app-about-section',
-  imports: [TruncatePipe, AnimateOnScrollDirective],
+  imports: [TruncatePipe, ThumbPipe, AnimateOnScrollDirective],
   templateUrl: './about-section.html',
   styleUrls: ['./about-section.css'],
   changeDetection: ChangeDetectionStrategy.OnPush

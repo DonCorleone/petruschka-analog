@@ -5,13 +5,14 @@ import { BandDataService, DialogService } from '../../core/services';
 import { MerchItem } from '../../../shared/types';
 import { WandertheaterAttributes } from '../../../shared/types/cms';
 import { AnimateOnScrollDirective } from '../../shared/directives';
+import { ThumbPipe } from '../../shared/pipes/thumb.pipe';
 
 @Component({
   selector: 'app-merch-section',
   templateUrl: './merch-section.html',
   styleUrls: ['./merch-section.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AnimateOnScrollDirective, MarkdownComponent]
+  imports: [AnimateOnScrollDirective, MarkdownComponent, ThumbPipe]
 })
 export class MerchSectionComponent {
 

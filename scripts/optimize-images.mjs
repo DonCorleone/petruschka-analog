@@ -6,6 +6,8 @@
  *
  * - JPEG: max width 1600px (no upscale), quality 80, progressive, mozjpeg
  * - PNG: lossless recompress (logos)
+ * - Thumbnails: every jpg/png also gets a `<name>-thumb.<ext>` variant
+ *   (max 480px, jpeg q70) for list views - referenced via the `thumb` pipe
  * - SVG: untouched
  * Runs in CI (workflow) and locally; optimized files are committed for
  * public/images, remote Mongo images are fetched by `npm run data`.
@@ -24,6 +26,8 @@ try {
 const ROOT = new URL('../public/images/', import.meta.url).pathname;
 const MAX_WIDTH = 1600;
 const JPEG_QUALITY = 80;
+const THUMB_WIDTH = 480;
+const THUMB_JPEG_QUALITY = 70;
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -38,6 +42,7 @@ for await (const file of walk(ROOT)) {
   const ext = extname(file).toLowerCase();
   if (ext === '.svg') continue;
   if (ext !== '.jpg' && ext !== '.jpeg' && ext !== '.png') continue;
+  if (file.includes('-thumb.')) continue; // already a thumbnail
 
   try {
     const before = (await stat(file)).size;
@@ -58,6 +63,16 @@ for await (const file of walk(ROOT)) {
     await rename(file + '.tmp', file);
     console.log(`${((before / 1024) | 0)}kB -> ${((after / 1024) | 0)}kB  ${file.replace(ROOT, '')} (${meta.width}x${meta.height})`);
     done++;
+
+    // list-view thumbnail next to the full-size image
+    const thumbFile = file.replace(/\.(jpe?g|png)$/i, '-thumb.$1');
+    const thumb = sharp(file, { failOn: 'none' }).resize({ width: THUMB_WIDTH, withoutEnlargement: true });
+    if (ext === '.png') {
+      await thumb.png({ compressionLevel: 9, palette: true }).toFile(thumbFile);
+    } else {
+      await thumb.jpeg({ quality: THUMB_JPEG_QUALITY, progressive: true, mozjpeg: true }).toFile(thumbFile);
+    }
+    console.log(`  thumb ${((await stat(thumbFile)).size / 1024).toFixed(1)}kB  ${thumbFile.replace(ROOT, '')}`);
   } catch (err) {
     console.warn(`skip ${file}: ${err.message}`);
   }

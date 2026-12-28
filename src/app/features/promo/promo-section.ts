@@ -4,6 +4,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { isPlatformBrowser } from '@angular/common';
 import { BandDataService, BootstrapService, DialogService } from '../../core/services';
 import { CountdownComponent } from '../../shared/components';
+import { ThumbPipe } from '../../shared/pipes/thumb.pipe';
 import { Update } from '../../../shared/types';
 
 interface CarouselSlide {
@@ -15,7 +16,7 @@ interface CarouselSlide {
 
 @Component({
   selector: 'app-promo-section',
-  imports: [CommonModule, CountdownComponent],
+  imports: [CommonModule, CountdownComponent, ThumbPipe],
   templateUrl: './promo-section.html',
   styleUrls: ['./promo-section.css'],
   changeDetection: ChangeDetectionStrategy.OnPush

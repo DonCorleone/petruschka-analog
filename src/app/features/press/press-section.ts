@@ -2,10 +2,11 @@ import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CmsContentService } from '../../core/services';
 import { type Press } from '../../../shared/types';
+import { ThumbPipe } from '../../shared/pipes/thumb.pipe';
 
 @Component({
   selector: 'app-press-section',
-  imports: [CommonModule],
+  imports: [CommonModule, ThumbPipe],
   templateUrl: './press-section.html',
   styleUrls: ['./press-section.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,

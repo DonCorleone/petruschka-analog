@@ -35,6 +35,15 @@ function collectImageUrls(snapshot: any): string[] {
   return [...urls];
 }
 
+/** Check magic bytes so HTML/SPA fallbacks are never stored as images. */
+function imageKind(buf: Buffer): 'jpg' | 'png' | 'webp' | 'gif' | null {
+  if (buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8) return 'jpg';
+  if (buf.length > 8 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'png';
+  if (buf.length > 12 && buf.subarray(0, 4).toString('ascii') === 'RIFF' && buf.subarray(8, 12).toString('ascii') === 'WEBP') return 'webp';
+  if (buf.length > 6 && buf.subarray(0, 6).toString('ascii') === 'GIF89a' || buf.subarray(0, 6).toString('ascii') === 'GIF87a') return 'gif';
+  return null;
+}
+
 /** Rewrite a remote URL to a local path, downloading the image if needed. */
 async function localizeImage(url: string): Promise<string> {
   try {
@@ -42,10 +51,11 @@ async function localizeImage(url: string): Promise<string> {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const buf = Buffer.from(await res.arrayBuffer());
     if (buf.length < 100) throw new Error('suspiciously small response');
-    const ct = res.headers.get('content-type') || '';
+    const kind = imageKind(buf);
+    if (!kind) throw new Error('not an image (magic bytes mismatch)');
     let ext = extname(new URL(url).pathname).toLowerCase();
     if (!['.jpg', '.jpeg', '.png', '.webp', '.gif'].includes(ext)) {
-      ext = ct.includes('png') ? '.png' : ct.includes('webp') ? '.webp' : '.jpg';
+      ext = kind === 'jpg' ? '.jpg' : `.${kind}`;
     }
     const name = createHash('md5').update(url).digest('hex').slice(0, 12) + ext;
     await writeFile(REMOTE_DIR + name, buf);

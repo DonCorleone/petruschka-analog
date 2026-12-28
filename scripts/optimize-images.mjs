@@ -27,7 +27,7 @@ const ROOT = new URL('../public/images/', import.meta.url).pathname;
 const MAX_WIDTH = 1600;
 const JPEG_QUALITY = 80;
 const THUMB_WIDTH = 480;
-const THUMB_JPEG_QUALITY = 70;
+const THUMB_JPEG_QUALITY = 75;
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -64,14 +64,12 @@ for await (const file of walk(ROOT)) {
     console.log(`${((before / 1024) | 0)}kB -> ${((after / 1024) | 0)}kB  ${file.replace(ROOT, '')} (${meta.width}x${meta.height})`);
     done++;
 
-    // list-view thumbnail next to the full-size image
-    const thumbFile = file.replace(/\.(jpe?g|png)$/i, '-thumb.$1');
-    const thumb = sharp(file, { failOn: 'none' }).resize({ width: THUMB_WIDTH, withoutEnlargement: true });
-    if (ext === '.png') {
-      await thumb.png({ compressionLevel: 9, palette: true }).toFile(thumbFile);
-    } else {
-      await thumb.jpeg({ quality: THUMB_JPEG_QUALITY, progressive: true, mozjpeg: true }).toFile(thumbFile);
-    }
+    // list-view thumbnail next to the full-size image (webp = smallest for photos/scans)
+    const thumbFile = file.replace(/\.(jpe?g|png)$/i, '-thumb.webp');
+    await sharp(file, { failOn: 'none' })
+      .resize({ width: THUMB_WIDTH, withoutEnlargement: true })
+      .webp({ quality: THUMB_JPEG_QUALITY, effort: 4 })
+      .toFile(thumbFile);
     console.log(`  thumb ${((await stat(thumbFile)).size / 1024).toFixed(1)}kB  ${thumbFile.replace(ROOT, '')}`);
   } catch (err) {
     console.warn(`skip ${file}: ${err.message}`);

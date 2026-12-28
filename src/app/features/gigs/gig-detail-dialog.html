@@ -80,7 +80,8 @@
             @if (data.gig.ticketUrl && data.gig.ticketUrl !== '#' && !data.isHistoryEvent) {
         <app-dialog-info-section title="">
           <a [href]="data.gig.ticketUrl" 
-             target="_blank" 
+             target="_blank"
+              rel="noopener noreferrer" 
              class="btn btn-primary btn-lg">
             <i class="fa-solid fa-ticket"></i> Tickets kaufen
           </a>

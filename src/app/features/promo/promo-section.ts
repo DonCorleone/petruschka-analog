@@ -46,22 +46,22 @@ export class PromoSectionComponent implements OnInit, AfterViewInit {
   
   // All available background images - separated by orientation
   private allLandscapeBackgroundImages = [
-    '/images/bg/landscape/01.jpeg',
-    '/images/bg/landscape/02.jpeg',
-    '/images/bg/landscape/03.jpeg',
-    '/images/bg/landscape/04.jpeg',
-    '/images/bg/landscape/05.jpeg',
-    '/images/bg/landscape/06.jpeg',
+    'images/bg/landscape/01.jpeg',
+    'images/bg/landscape/02.jpeg',
+    'images/bg/landscape/03.jpeg',
+    'images/bg/landscape/04.jpeg',
+    'images/bg/landscape/05.jpeg',
+    'images/bg/landscape/06.jpeg',
     // Add more landscape images here if needed
   ];
 
   private allPortraitBackgroundImages = [
-    '/images/bg/portrait/01.jpeg',
-    '/images/bg/portrait/02.jpeg',
-    '/images/bg/portrait/03.jpeg',
-    '/images/bg/portrait/04.jpeg',
-    '/images/bg/portrait/05.jpeg',
-    '/images/bg/portrait/06.jpeg',
+    'images/bg/portrait/01.jpeg',
+    'images/bg/portrait/02.jpeg',
+    'images/bg/portrait/03.jpeg',
+    'images/bg/portrait/04.jpeg',
+    'images/bg/portrait/05.jpeg',
+    'images/bg/portrait/06.jpeg',
     // Add more portrait images here if needed
   ];
   

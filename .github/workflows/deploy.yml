@@ -1,0 +1,53 @@
+name: Build and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, github-pages]
+  schedule:
+    # Daily rebuild so MongoDB data (gigs, albums, merch, history) stays current
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Export MongoDB data snapshot
+        run: npm run data
+        env:
+          MONGODB_CONNECTION_STRING: ${{ secrets.MONGODB_CONNECTION_STRING }}
+
+      - name: Optimize images (replaces Netlify image CDN)
+        run: npm i --no-save sharp && npm run images
+
+      - name: Build static site
+        run: npm run build
+        env:
+          # branch preview is served under the project subpath, main/custom domain at root
+          BASE_PATH: ${{ github.ref == 'refs/heads/main' && '/' || '/petruschka-analog/' }}
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/analog/public
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4

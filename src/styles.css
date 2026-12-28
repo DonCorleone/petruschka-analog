@@ -264,7 +264,7 @@ label {
 
 /* Logo */
 .logo-holder {
-  background-image: url("/images/logo-1.svg");
+  background-image: url("images/logo-1.svg");
   -webkit-filter: drop-shadow(0px 0px 20px rgba(255, 255, 2555, 0.9));
   filter: drop-shadow(0px 0px 20px rgba(255, 255, 2555, 0.9));
   /* Similar syntax to box-shadow */

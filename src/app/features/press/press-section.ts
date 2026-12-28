@@ -22,9 +22,9 @@ export class PressSectionComponent {
   getPressImageUrl(press: Press): string {
     // Preview images are always PNG - use relative path that works in dev and production
     if (!press?.nr) {
-      return '/images/placeholder.svg'; // Fallback for missing press number
+      return 'images/placeholder.svg'; // Fallback for missing press number
     }
-    return `/images/presse/${press.nr}.png?nf_resize=fit&w=550`;
+    return `images/presse/${press.nr}.png`;
   }
 
   getPressArticleUrl(press: Press): string {
@@ -39,8 +39,9 @@ export class PressSectionComponent {
   }
 
   onImageError(event: any): void {
-    // Fallback to placeholder image if original fails to load
-    event.target.src = '/images/placeholder.svg';
+    // Fallback to placeholder image if original fails to load - guard against error loops
+    if (event.target.src.includes('placeholder')) return;
+    event.target.src = 'images/placeholder.svg';
   }
 
   formatDate(dateString: string): string {

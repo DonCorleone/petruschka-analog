@@ -8,20 +8,34 @@ import {
   afterNextRender,
   PLATFORM_ID,
   signal,
+  computed,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { isPlatformBrowser } from '@angular/common';
 import { YouTubePlayer } from '@angular/youtube-player';
+import { injectContent, MarkdownComponent } from '@analogjs/content';
+import { type UeberUnsAttributes } from '../../../shared/types/cms';
 
 @Component({
   selector: 'app-theater-info-section',
   templateUrl: './theater-info-section.html',
   styleUrls: ['./theater-info-section.css'],
-  imports: [YouTubePlayer],
+  imports: [YouTubePlayer, MarkdownComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TheaterInfoSectionComponent {
   private platformId = inject(PLATFORM_ID);
   isBrowser = signal(isPlatformBrowser(this.platformId));
+
+  // Video-ID + history text come from Sveltia CMS (src/content/pages/ueber-uns.md)
+  private page = toSignal(
+    injectContent<UeberUnsAttributes>({ customFilename: 'pages/ueber-uns' }),
+    { initialValue: null }
+  );
+
+  videoId = computed(() => this.page()?.attributes.videoId || '');
+  historyTitle = computed(() => this.page()?.attributes.historyTitle || 'Geschichte');
+  historyBody = computed(() => (this.page()?.content as string) || '');
 
   @ViewChild('youTubePlayer') youTubePlayer!: ElementRef<HTMLDivElement>;
 
@@ -46,8 +60,9 @@ export class TheaterInfoSectionComponent {
   }
 
   onImageError(event: any): void {
-    // Fallback to placeholder image if original fails to load
-    event.target.src = '/images/placeholder.svg';
+    // Fallback to placeholder image if original fails to load - guard against error loops
+    if (event.target.src.includes('placeholder')) return;
+    event.target.src = 'images/placeholder.svg';
   }
 
   onResize(): void {

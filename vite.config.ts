@@ -2,6 +2,7 @@
 
 import { defineConfig } from 'vite';
 import analog from '@analogjs/platform';
+import mongoSnapshot from './src/generated/mongo-snapshot.json';
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -26,7 +27,18 @@ export default defineConfig(({ mode }) => ({
     mainFields: ['module'],
   },
   plugins: [
-    analog(),
+    analog({
+      // Static deployment to GitHub Pages: dist/analog/public is the site.
+      // MongoDB data is baked in via src/generated/mongo-snapshot.json
+      // (`npm run data` runs before the build in CI).
+      prerender: {
+        routes: async () => [
+          '/',
+          ...(mongoSnapshot.gigs ?? []).map((g: any) => `/gig/${g.id}`),
+          ...(mongoSnapshot.pastEvents ?? []).map((e: any) => `/history/${e.id}`),
+        ],
+      },
+    }),
   ],
   test: {
     globals: true,

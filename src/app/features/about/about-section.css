@@ -57,6 +57,15 @@
   .member-card {
     border-bottom: 1px solid var(--border-dark);
   }
+
+  /* tight spacing on mobile: badge sits right above the name */
+  .about-section .badge.member-label {
+    margin-bottom: 0.5rem;
+  }
+
+  .about-section .member-name {
+    margin-bottom: 0.5rem;
+  }
   
   .about-section .item-inner {
     padding: 15px;

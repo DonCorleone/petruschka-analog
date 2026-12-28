@@ -33,7 +33,7 @@
   
   <div class="container text-center promo-content position-relative">
     <div class="upper-wrapper">
-      <h1 class="logo-holder"></h1>
+      <h1 class="logo-holder"><span class="visually-hidden">Petruschka – Das Figurentheater Luzern</span></h1>
       <h2 class="headline text-uppercase opacity-90">{{ headline }}</h2>
       <div class="tagline text-white opacity-90 fw-semibold">{{ tagline }}</div>
     </div>
@@ -78,11 +78,12 @@
                         <img class="w-100" [src]="update.mediaThumb | thumb" [alt]="update.title" loading="lazy">
                         @if (update.mediaType === 'video') {
                           <a 
-                            class="video-play-trigger position-absolute text-center text-white rounded-circle" 
+                            class="video-play-trigger position-absolute text-center text-white rounded-circle"
+                             aria-label="Video abspielen"
                             (click)="openVideoModal(update.mediaUrl!); $event.stopPropagation()"
                             role="button"
                             tabindex="0">
-                            <i class="fas fa-play"></i>
+                            <i class="fas fa-play" aria-hidden="true"></i>
                           </a>
                         }
                       </div>

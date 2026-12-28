@@ -12,9 +12,10 @@
 
 /* Global Variables for Theme 8 */
 :root {
-  --primary-color: #EC3A81;
+  /* darkened for WCAG AA contrast (4.8:1 on white / white on color) */
+  --primary-color: #D62E74;
   --primary-hover: #c6135b;
-  --primary-darker: #ea2372;
+  --primary-darker: #C21E64;
   --secondary-color: #1c1d21;
   --secondary-lighter: #4f545e;
   --dark-bg: #101113;
@@ -26,8 +27,8 @@
   --section-bg-light: #f5f5f5;
   
   /* Override Bootstrap's primary color */
-  --bs-primary: #EC3A81;
-  --bs-primary-rgb: 236, 58, 129;
+  --bs-primary: #D62E74;
+  --bs-primary-rgb: 214, 46, 116;
 }
 
 /* Global Styles */

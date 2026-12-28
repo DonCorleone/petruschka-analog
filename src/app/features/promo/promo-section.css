@@ -14,16 +14,24 @@
 
 .promo-carousel-holder .carousel-item {
   animation: zoom 5s ease-in-out;
-  background-size: cover;
+  position: relative;
+  overflow: hidden;
 }
 
-/* Orientation-specific styles */
-.promo-carousel-holder .carousel-item.portrait-mode {
-  background-position: center center !important;
+/* Hero background as <img> so only the first slide loads eagerly (LCP) */
+.promo-carousel-holder .carousel-item .promo-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 0;
 }
 
-.promo-carousel-holder .carousel-item.landscape-mode {
-  background-position: center center !important;
+.promo-carousel-holder .carousel-item > div {
+  position: relative;
+  z-index: 1;
 }
 
 .overlay-mask {

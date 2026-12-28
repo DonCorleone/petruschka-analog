@@ -11,7 +11,6 @@ interface CarouselSlide {
   id: number;
   interval: number;
   backgroundUrl?: string;
-  styleObj?: { [key: string]: string };
 }
 
 @Component({
@@ -130,13 +129,7 @@ export class PromoSectionComponent implements OnInit, AfterViewInit {
       const slide: CarouselSlide = {
         id: index + 1,
         interval: 6000,
-        backgroundUrl: imageUrl,
-        styleObj: {
-          'background-image': `url("${imageUrl}")`,
-          'background-position': 'center center',
-          'background-repeat': 'no-repeat',
-          'background-size': 'cover'
-        }
+        backgroundUrl: imageUrl
       };
       return slide;
     });

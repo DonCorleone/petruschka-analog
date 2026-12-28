@@ -12,8 +12,14 @@
             [class.active]="i === 0"
             [class.portrait-mode]="isPortraitOrientation()"
             [class.landscape-mode]="!isPortraitOrientation()"
-            [attr.data-bs-interval]="slide.interval"
-            [ngStyle]="slide.styleObj">
+            [attr.data-bs-interval]="slide.interval">
+            <img
+              class="promo-bg"
+              [src]="slide.backgroundUrl"
+              alt=""
+              [attr.fetchpriority]="i === 0 ? 'high' : null"
+              [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+            />
             <div class="d-flex align-items-center justify-content-center min-vh-100">
               <!-- Slide content can be added here if needed -->
             </div>
